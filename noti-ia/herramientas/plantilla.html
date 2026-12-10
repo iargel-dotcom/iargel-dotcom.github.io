@@ -55,7 +55,8 @@ p{margin:0}
 .dot{position:absolute;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--sheet);cursor:pointer;padding:0;transition:transform .15s}
 .dot:hover,.dot:focus-visible,.dot.on{transform:scale(1.35);outline:none;box-shadow:0 0 0 2px var(--ink)}
 .dot.off{opacity:.18}
-.stem{position:absolute;width:1px;background:var(--line);bottom:0}
+.stem{position:absolute;width:1px;background:var(--line);bottom:0;height:calc(10px + var(--l)*26px)}
+.dot{bottom:calc(10px + var(--l)*26px)}
 .tip{position:absolute;bottom:100%;margin-bottom:6px;background:var(--ink);color:var(--sheet);font-size:13px;padding:6px 9px;border-radius:5px;max-width:240px;pointer-events:none;z-index:2;line-height:1.3}
 .tip[hidden]{display:none}
 .hint{font-size:13px;color:var(--muted);margin-top:28px}
@@ -101,6 +102,30 @@ p{margin:0}
 .brand{grid-column:1/-1;font-family:"Gloock",serif;font-size:20px;line-height:1;color:var(--ink)}
 .brand b{font-weight:400;color:var(--straw)}
 .brand span{font-family:"Figtree",sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:.02em}
+.interac{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border:1px dashed var(--river);border-radius:6px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--river-soft) 60%,transparent)}
+.interac b{color:var(--river)}
+.perfil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--muted)}
+.perfil button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.perfil button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.vacio{grid-column:1/-1;color:var(--muted);font-size:15px;padding:10px 0}
+.quiz{margin-top:18px;border:2px solid var(--straw);border-radius:8px;padding:14px 16px;display:grid;gap:8px;background:color-mix(in srgb,var(--straw-soft) 55%,var(--sheet))}
+.quiz .k{font-size:13px;font-weight:700;color:var(--straw)}
+.quiz h3{font-size:20px}
+.ops{display:grid;gap:6px}
+.ops button{font:inherit;font-size:15px;text-align:left;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:6px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ops button:hover{border-color:var(--river)}
+.ops button.ok{border-color:var(--t-ram);background:color-mix(in srgb,var(--t-ram) 14%,var(--sheet));font-weight:600}
+.ops button.mal{border-color:var(--t-pro);background:color-mix(in srgb,var(--t-pro) 12%,var(--sheet))}
+.ops button:disabled{cursor:default}
+.expl{font-size:15px}
+.expl[hidden]{display:none}
+.pr li{list-style:none;margin-left:-20px}
+.pr label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.pr input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--t-ram)}
+.pr input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--t-ram)}
+.prog{font-size:13px;font-weight:600;color:var(--t-ram)}
+.qrbox{display:grid;justify-items:center;gap:3px;text-align:center}
+.qrbox small{font-size:12px;color:var(--muted);max-width:110px;line-height:1.25}
 @media (max-width:640px){
 .lead,.cards,.sec2{grid-template-columns:minmax(0,1fr)}
 .mast{grid-template-columns:minmax(0,1fr)}
@@ -115,6 +140,7 @@ p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.dot{transition:none}}
 @page{size:8.5in 13in;margin:0}
+@media print{.interac,.perfil,.quiz,.prog,.vacio{display:none!important}.pr li{list-style:decimal;margin-left:0}.pr input{display:none}.pr input:checked+span{color:inherit;text-decoration:none}.qrbox small{font-size:8.5px;max-width:90px}}
 @media print{
 :root{color-scheme:light}
 body{background:#fff;font-size:12px}
@@ -124,11 +150,11 @@ body{background:#fff;font-size:12px}
 .acts,.hint,.more{display:none}
 .mast h1{font-size:42px}
 .brand{font-size:16px}
-.lead p{font-size:12px;line-height:1.4}
+.lead p{font-size:11.5px;line-height:1.38}
 .lead .lbl{font-size:10px;margin-bottom:1px}
 .time h2{display:none}
 .tally{display:none!important}
-.time{margin-top:26px}
+.time{margin-top:12px}
 .res{display:block;font-size:10px;line-height:1.3;-webkit-line-clamp:unset}
 .card h3{font-size:13px}
 .card{gap:2px;padding-top:5px}
@@ -140,17 +166,18 @@ body{background:#fff;font-size:12px}
 .tally button{font-size:12px;padding:4px 8px}
 .qr{display:block}
 .cards{gap:4px 14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
-.lead{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:10px 0}
+.lead{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding-block:10px 0}
+.lead .tally{flex-direction:column;align-items:stretch;gap:4px}
 .lead p:has(#editorial)::first-letter{font-size:40px}
 .tally{display:flex;flex-wrap:wrap;gap:6px}
 .tally button[data-t=""]{display:none}
 .tally button{display:flex;gap:6px;border-radius:999px}
-.time{margin-top:8px}
 .time h2,.sec h2{font-size:16px;margin-bottom:2px}
 .track{height:30px}
 .time{margin-bottom:12px}
 .track .tick{font-size:10px}
-.dot{width:16px;height:16px;margin-left:-8px;border-width:2px}
+.dot{width:16px;height:16px;margin-left:-8px;border-width:2px;bottom:calc(5px + var(--l)*15px)}
+.stem{height:calc(5px + var(--l)*15px)}
 .sec2{margin-top:8px;gap:12px}
 .box{padding:8px 12px;gap:3px}
 .foot{margin-top:5px;padding-top:5px;font-size:9.5px}
@@ -172,10 +199,11 @@ body{background:#fff;font-size:12px}
 <div class="num">Número <b id="numero"></b><span id="periodo"></span></div>
 <div class="sub"><span>Boletín mensual de inteligencia artificial y derecho en Colombia</span><span>Por <strong id="autora"></strong></span></div>
 </header>
+<p class="interac" id="interac"><span><b>Versión interactiva.</b> Toque los puntos de la línea de tiempo, filtre por tipo o por perfil, abra cada ficha y responda la pregunta del mes.</span></p>
 
 <section class="lead">
 <div><p class="lbl" id="lbl" hidden></p><p><span id="editorial"></span><span class="firma" id="firma" hidden></span></p></div>
-<div class="tally" id="tally" aria-label="Novedades por tipo"></div>
+<div><div class="tally" id="tally" aria-label="Novedades por tipo"></div><div class="perfil" id="perfil" role="group" aria-label="Filtrar por perfil"><span>Soy:</span><button aria-pressed="true" data-p="">Cualquiera</button><button aria-pressed="false" data-p="Rama">Servidor judicial</button><button aria-pressed="false" data-p="Abogados">Abogado litigante</button></div></div>
 </section>
 
 <section class="time">
@@ -186,9 +214,11 @@ body{background:#fff;font-size:12px}
 
 <section class="cards" id="cards"></section>
 
+<section class="quiz" id="quiz" hidden><span class="k">Pregunta del mes</span><h3 id="qT"></h3><div class="ops" id="qO"></div><p class="expl" id="qE" hidden></p></section>
+
 <section class="sec2">
 <div class="box al"><span class="k">Alerta del mes</span><h3 id="alT"></h3><p id="alX"></p><p class="src" id="alS"></p></div>
-<div class="box pr"><span class="k">Buena práctica</span><h3 id="prT"></h3><ol id="prL"></ol></div>
+<div class="box pr"><span class="k">Buena práctica</span><h3 id="prT"></h3><ol id="prL"></ol><span class="prog" id="prog"></span></div>
 </section>
 
 <footer class="foot">
@@ -197,7 +227,7 @@ body{background:#fff;font-size:12px}
 <p id="corte"></p>
 <p>Fuentes enlazadas en cada ficha; las que dicen "secundaria" vienen de prensa o de registros de terceros. Elaborado con apoyo de herramientas de IA y revisado por la autora.</p>
 </div>
-<div class="qr" id="qr" aria-label="Código QR de la versión web"></div>
+<div class="qrbox"><div class="qr" id="qr" aria-label="Código QR de la versión interactiva"></div><small>Escanee para abrir la versión interactiva</small></div>
 </footer>
 </div>
 </article>
@@ -227,7 +257,7 @@ document.title=`Noti-IA ${D.numero} · ${D.periodo}`;
 
 const items=D.items.slice().sort((a,b)=>a.fecha<b.fecha?-1:1);
 items.forEach((it,i)=>it.k=i);
-let filt=null,sel=null;
+let filt=null,sel=null,perf=null;
 
 $('cards').innerHTML=items.slice().reverse().map(it=>`<article class="card" id="n${it.k}" style="--c:${col(it.tipo)}">
 <div class="meta"><span class="t">${esc(it.tipo)}</span><span>${esc(fd(it.fecha))}</span><span>Para: ${esc(it.publico==='Ambos'?'Rama y abogados':it.publico)}</span></div>
@@ -246,25 +276,39 @@ let html='';
 const ticks=[];for(let d=new Date(t0);d<=t1;d.setDate(d.getDate()+1)){if(d.getDate()===1||d.getDate()===15)ticks.push(new Date(d))}
 html+=ticks.map(d=>`<span class="tick" style="left:${(d-t0)/864e5/span*100}%">${d.getDate()} ${MES[d.getMonth()]}</span>`).join('');
 items.forEach(it=>{const p=pos(it.fecha),key=it.fecha.slice(0,10);const lvl=stack[key]=(stack[key]??-1)+1;const b=10+lvl*26;
-html+=`<span class="stem" style="left:${p}%;height:${b}px"></span><button class="dot" data-k="${it.k}" style="left:${p}%;bottom:${b}px;background:${col(it.tipo)}" aria-label="${esc(fd(it.fecha)+': '+it.titulo)}"></button>`});
+html+=`<span class="stem" style="left:${p}%;--l:${lvl}"></span><button class="dot" data-k="${it.k}" style="left:${p}%;--l:${lvl};background:${col(it.tipo)}" aria-label="${esc(fd(it.fecha)+': '+it.titulo)}"></button>`});
 $('track').insertAdjacentHTML('beforeend',html);
 
+const hide=it=>(!!filt&&it.tipo!==filt)||(!!perf&&it.publico!=='Ambos'&&it.publico!==perf);
 const apply=()=>{
-document.querySelectorAll('.card').forEach(c=>{const it=items[+c.id.slice(1)];c.classList.toggle('off',!!filt&&it.tipo!==filt);c.classList.toggle('on',sel===it.k)});
-document.querySelectorAll('.dot').forEach(d=>{const it=items[+d.dataset.k];d.classList.toggle('off',!!filt&&it.tipo!==filt);d.classList.toggle('on',sel===it.k)});
+document.querySelectorAll('#perfil button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.p||null)===perf)));
+const vis=items.filter(i=>!hide(i)).length;let v=$('vacio');if(!vis&&!v){$('cards').insertAdjacentHTML('beforeend','<p class="vacio" id="vacio">No hay novedades con esa combinación de filtros.</p>')}else if(vis&&v)v.remove();
+document.querySelectorAll('.card').forEach(c=>{const it=items[+c.id.slice(1)];c.classList.toggle('off',hide(it));c.classList.toggle('on',sel===it.k)});
+document.querySelectorAll('.dot').forEach(d=>{const it=items[+d.dataset.k];d.classList.toggle('off',hide(it));d.classList.toggle('on',sel===it.k)});
 document.querySelectorAll('.tally button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.t||null)===filt)));
 };
 const openCard=(k,go)=>{const c=$('n'+k);c.classList.add('open');c.querySelector('h3 button').setAttribute('aria-expanded','true');c.querySelector('.more').hidden=true;if(go)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
 const tip=$('tip');
 $('track').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d)return;sel=+d.dataset.k;filt=null;apply();openCard(sel,true)});
-$('track').addEventListener('pointerover',e=>{const d=e.target.closest('.dot');if(!d)return;const it=items[+d.dataset.k];tip.textContent=`${fd(it.fecha)} · ${it.titulo}`;tip.hidden=false;const W=$('track').clientWidth,x=d.offsetLeft;tip.style.left=Math.min(Math.max(0,x-120),Math.max(0,W-240))+'px';tip.style.bottom=(parseFloat(d.style.bottom)+30)+'px';tip.style.marginBottom='0'});
+$('track').addEventListener('pointerover',e=>{const d=e.target.closest('.dot');if(!d)return;const it=items[+d.dataset.k];tip.textContent=`${fd(it.fecha)} · ${it.titulo}`;tip.hidden=false;const W=$('track').clientWidth,x=d.offsetLeft;tip.style.left=Math.min(Math.max(0,x-120),Math.max(0,W-240))+'px';tip.style.bottom=(d.offsetTop<0?0:($('track').clientHeight-d.offsetTop)+8)+'px';tip.style.marginBottom='0'});
 $('track').addEventListener('pointerout',e=>{if(e.target.closest('.dot'))tip.hidden=true});
+$('perfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;perf=b.dataset.p||null;sel=null;apply()});
 $('tally').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.t||null;sel=null;apply()});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=+b.dataset.k;const c=$('n'+k);if(c.classList.contains('open')&&b.closest('h3')){c.classList.remove('open');b.setAttribute('aria-expanded','false');c.querySelector('.more').hidden=false}else openCard(k,false)});
 
 const A=D.alerta||{};$('alT').textContent=A.titulo||'';$('alX').textContent=A.texto||'';
 if(A.url)$('alS').innerHTML=`<a href="${esc(A.url)}">Ver fuente</a>`;
-const P=D.practica||{};$('prT').textContent=P.titulo||'';$('prL').innerHTML=(P.pasos||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+const P=D.practica||{};$('prT').textContent=P.titulo||'';const pasos=P.pasos||[];
+$('prL').innerHTML=pasos.map((s,i)=>`<li><label><input type="checkbox" id="pr${i}"><span>${esc(s)}</span></label></li>`).join('');
+const prog=()=>{const n=$('prL').querySelectorAll('input:checked').length;$('prog').textContent=n===pasos.length&&n?'Lista completa':`${n} de ${pasos.length} hechos`};
+$('prL').addEventListener('change',prog);prog();
+const Q=D.pregunta;
+if(Q&&Q.opciones){$('quiz').hidden=false;$('qT').textContent=Q.texto;
+$('qO').innerHTML=Q.opciones.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('');
+$('qO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+$('qO').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===Q.correcta)x.classList.add('ok')});
+if(i!==Q.correcta)b.classList.add('mal');
+$('qE').innerHTML=(i===Q.correcta?'<b>Correcto.</b> ':'<b>No exactamente.</b> ')+esc(Q.explicacion||'')+(Q.url?` <a href="${esc(Q.url)}">Ver fuente</a>`:'');$('qE').hidden=false})}
 
 let acts='';
 if(D.pdf)acts+=`<a href="${esc(D.pdf)}">Descargar PDF oficio</a>`;
