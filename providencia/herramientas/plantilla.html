@@ -32,6 +32,7 @@ a{color:var(--river)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pintas{opacity:.09}}
 :root[data-theme="dark"] .pintas{opacity:.09}
 .cifp{display:none}
+.lnk,.webl{display:none}
 h1,h2,h3,h4{font-family:"Gloock",Georgia,serif;font-weight:400;margin:0;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
@@ -190,10 +191,17 @@ body{background:#f7f6f1;font-size:11px}
 .mast{padding-block:7px 6px}
 .mast::before{background-size:260px 260px;opacity:.16}
 .brand{font-size:10px}.brand b{font-size:14px}
-.mast h1{font-size:50px;margin:0 0 1px}
+.mast h1{font-size:46px;margin:0 0 1px}
 .lema{font-size:14px;margin-bottom:4px}
 .scr{display:none}.prt{display:inline}
-.acc a{display:none}
+.card .cfoot{display:block;line-height:1.3}.acc{display:inline}.acc .more,.acc>a{display:none}
+.card .cfoot .src::before{content:" · ";color:var(--muted)}
+.lnk{display:inline!important;font-weight:700;color:var(--river);text-decoration:none;font-size:8.2px;overflow-wrap:anywhere}
+.lnk u{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:1.5px}
+.webl{display:inline!important}
+#alS>a:not(.lnk){display:none}
+#alS{margin-top:2px}
+.foot .lnk{font-size:8.5px;white-space:nowrap}
 .src{font-size:8.3px}
 .mrow{font-size:10.5px;padding-top:4px}
 .lead{grid-template-columns:minmax(0,1fr);padding-block:8px 0;gap:0}
@@ -202,8 +210,8 @@ body{background:#f7f6f1;font-size:11px}
 .cuerpo{font-size:10.4px;line-height:1.36}
 .firma{font-size:14px;margin-top:0;display:block;text-align:right;line-height:1.1}
 .firma::before{content:"— "}
-.explora{margin-top:7px;padding-top:4px;gap:0 14px;border-top-width:1px;grid-template-columns:92px minmax(0,1fr);align-items:end}
-.ehead{padding-bottom:12px}
+.explora{margin-top:5px;padding-top:3px;gap:0 14px;border-top-width:1px;grid-template-columns:92px minmax(0,1fr);align-items:end}
+.ehead{padding-bottom:8px}
 .ehead h2{font-size:10.5px;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;font-family:"Figtree",sans-serif;font-weight:700;color:var(--straw)}
 .fig .axis{bottom:14px;height:1px}
 .tick{font-size:8.5px}
@@ -211,22 +219,26 @@ body{background:#f7f6f1;font-size:11px}
 .dot{width:13px;height:13px;margin-left:-6.5px;border-width:2px;border-color:#f7f6f1;box-shadow:none}
 .stem{bottom:15px;z-index:0}
 .dot{z-index:1}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;column-gap:15px;row-gap:6px;margin-top:6px;align-items:stretch}
-.card,.card.wide{grid-column:auto;grid-row:auto;display:flex;flex-direction:column;gap:2px;padding:5px 0 0;background:none;outline:none;border-top-width:2.5px;border-radius:0}
-.card.off{display:flex}
-.meta{font-size:8.5px;letter-spacing:.02em}
-.card h3,.card.wide h3{font-size:13.4px;line-height:1.12;text-wrap:pretty;margin-bottom:1px}
-.res,.card.wide .res{display:block;font-size:10px;line-height:1.3;-webkit-line-clamp:unset;text-wrap:pretty}
-.card .cfoot{margin-top:auto;padding-top:4px}
-.cfoot{font-size:8.3px;gap:2px 6px}
-.card.feat{grid-column:span 2;border-top-width:5px;padding:7px 0 0}
-.card.feat .meta{font-size:9.5px}
-.card.feat h3{font-size:23px;line-height:1.06;letter-spacing:-.015em;margin:2px 0 4px;text-wrap:balance}
-.card.feat .res{font-size:11px;line-height:1.38}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;column-gap:18px;row-gap:5px;margin-top:6px;align-items:stretch}
+/* cada fila de fichas comparte rejilla: etiqueta, titular, texto y fuente quedan a la misma altura */
+.card,.card.wide{grid-column:auto;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:3px;padding:6px 0 0;background:none;outline:none;border-top:3px solid var(--c);border-radius:0}
+.card.off{display:grid}
+.meta{font-size:8px;letter-spacing:.03em;display:flex;align-items:center;gap:5px;overflow:visible}
+.meta b{background:var(--c);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:7.4px;padding:1.5px 5px 1px;border-radius:2px}
+.card h3,.card.wide h3{font-size:14px;line-height:1.05;letter-spacing:-.012em;color:var(--ink);text-wrap:pretty;align-self:start}
+.res,.card.wide .res{display:block;font-size:9.6px;line-height:1.25;-webkit-line-clamp:unset;text-wrap:pretty;align-self:start}
+.card .cfoot{align-self:end;padding-top:3px;border-top:1px dotted color-mix(in srgb,var(--ink) 30%,transparent)}
+.cfoot{font-size:8px;gap:1px}
+.card.feat{grid-column:span 2;border-top-width:6px;padding:8px 0 0}
+.card.feat .meta{font-size:9px}
+.card.feat .meta b{font-size:8.4px;padding:2px 7px 1.5px}
+.card.feat h3{font-size:25px;line-height:1.02;letter-spacing:-.02em;margin:1px 0 3px;color:var(--river)}
+.card.feat .res{font-size:10.6px;line-height:1.33}
 .card.pl2{grid-column:span 2}
+.card.fin{order:9}
 .card.pl3{grid-column:1/-1}
 .card.pl3 .res{columns:2;column-gap:18px}
-.cifp{display:grid;align-content:start;gap:7px;border-top:5px solid var(--ink);padding:7px 0 0}
+.cifp{display:grid;grid-row:span 4;align-content:start;gap:7px;border-top:6px solid var(--ink);padding:8px 0 0}
 .cifp .big{display:flex;align-items:baseline;gap:8px}
 .cifp .big b{font-family:"Gloock",serif;font-weight:400;font-size:52px;line-height:.9;color:var(--river)}
 .cifp .big span{font-size:10px;line-height:1.25;color:var(--muted)}
@@ -236,7 +248,7 @@ body{background:#f7f6f1;font-size:11px}
 .cifp .leyenda i{width:9px;height:9px}
 .cifp small{font-size:8.6px;color:var(--muted);line-height:1.3}
 .tag{display:none}
-.sec2{margin-top:9px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.sec2{margin-top:6px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .box{padding:7px 12px;gap:2px;border-radius:6px}
 .k{font-size:9px;letter-spacing:.08em;text-transform:uppercase}
 .box h3{font-size:14px}
@@ -244,7 +256,7 @@ body{background:#f7f6f1;font-size:11px}
 .box ol{gap:2px;list-style:decimal;padding-left:14px}
 .box input{display:none}
 .box input:checked+span{color:inherit;text-decoration:none}
-.foot{margin-top:auto;padding-block:5px 6px;font-size:8.5px;gap:10px}
+.foot{margin-top:auto;padding-block:4px 5px;font-size:8.5px;gap:10px}
 .foot .who{font-size:10.5px}.foot .who b{font-size:13px}
 .foot{line-height:1.3}
 .foot p+p{margin-top:2px}
@@ -293,7 +305,7 @@ body{background:#f7f6f1;font-size:11px}
 <footer class="foot">
 <div>
 <p class="who">Por <b id="autora2"></b> · ijac.</p>
-<p id="corte"></p>
+<p><span id="corte"></span><span class="webl" id="webl"></span></p>
 <p>Fuentes enlazadas en cada ficha; las que dicen "secundaria" vienen de prensa o de registros de terceros. Elaborado con apoyo de herramientas de IA y revisado por la autora.</p>
 </div>
 <div class="qrbox"><div class="qr" id="qr" aria-label="Código QR de la versión interactiva"></div><small>Escanee para abrir la versión interactiva</small></div>
@@ -317,6 +329,7 @@ const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','s
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
 const fd=s=>{const p=s.split('-');return p[2]?`${+p[2]} ${MES[+p[1]-1]}`:`${MES[+p[1]-1]} ${p[0]}`};
 const fl=s=>{const d=pd(s);return `${d.getDate()} de ${MESL[d.getMonth()]} de ${d.getFullYear()}`};
+const corto=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
 const PUB={Ambos:'Rama y abogados',Rama:'Rama Judicial',Abogados:'Abogados'};
 
 $('numero').textContent=D.numero;$('periodo').textContent=D.periodo;
@@ -344,14 +357,16 @@ const desc=items.slice().reverse();
 const feat=desc.find(i=>i.tipo==='Jurisprudencia')||desc[0];
 const order=[feat,...desc.filter(i=>i!==feat)];
 const prem=(order.length+2)%3;const longest=order.length>1?order.reduce((m,it,j)=>j>0&&it.resumen.length>order[m].resumen.length?j:m,1):-1;/* impreso: portada ocupa 2 columnas y las cifras 1; la última ficha completa la fila */
+/* impreso: en la fila final la ficha ancha va con la ficha más corta, para que no sobre espacio */
+const shortest=prem===2&&order.length>2?order.reduce((m,it,j)=>j>0&&j!==longest&&(m<0||it.resumen.length<order[m].resumen.length)?j:m,-1):-1;
 const cifp=`<aside class="cifp" aria-hidden="true"><div class="big"><b>${items.length}</b><span>novedades<br>verificadas</span></div><div class="barra">${$('barra').innerHTML}</div><div class="leyenda">${$('leyenda').innerHTML}</div><small>${esc($('oficiales').textContent)}</small></aside>`;
 $('cards').innerHTML=order.map((it,j)=>{const wide=j===0||(j===order.length-1&&(order.length-1)%2===1);
 const last=j===longest?(prem===1?' pl3':prem===2?' pl2':''):'';
-return (j===1?cifp:'')+`<article class="card${wide?' wide':''}${j===0?' feat':''}${last}" id="n${it.k}" style="--c:${col(it.tipo)}">
+return (j===1?cifp:'')+`<article class="card${wide?' wide':''}${j===0?' feat':''}${last}${j===longest||j===shortest?' fin':''}" id="n${it.k}" style="--c:${col(it.tipo)}">
 <p class="meta"><b>${esc(it.tipo)}</b> · ${esc(fd(it.fecha))}${j===0?' · Noticia principal':''}</p>
 <h3>${esc(it.titulo)}</h3>
 <p class="res">${esc(it.resumen)}</p>
-<div class="cfoot"><p class="acc"><button class="more" data-k="${it.k}" aria-expanded="false">Leer más</button><a href="${esc(it.url)}">Ver fuente ↗</a></p><a class="src" href="${esc(it.url)}">${esc(it.fuente)}${it.secundaria?' · secundaria':''}</a></div></article>`}).join('');
+<div class="cfoot"><p class="acc"><button class="more" data-k="${it.k}" aria-expanded="false">Leer más</button><a href="${esc(it.url)}">Ver fuente ↗</a><a class="lnk" href="${esc(it.url)}">Consultar en <u>${esc(corto(it.url))}</u> ↗</a></p><a class="src" href="${esc(it.url)}">${esc(it.fuente)}${it.secundaria?' · secundaria':''}</a></div></article>`}).join('');
 
 /* línea de tiempo */
 const t0=pd(D.desde),t1=pd(D.hasta),span=Math.max(1,(t1-t0)/864e5);
@@ -390,7 +405,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)
 
 /* alerta, práctica, pregunta */
 const A=D.alerta||{};$('alT').textContent=A.titulo||'';$('alX').textContent=A.texto||'';
-if(A.url)$('alS').innerHTML=`<a href="${esc(A.url)}">Ver fuente</a>`;
+if(A.url)$('alS').innerHTML=`<a href="${esc(A.url)}">Ver fuente</a> <a class="lnk" href="${esc(A.url)}">Consultar en <u>${esc(corto(A.url))}</u> ↗</a>`;
 const P=D.practica||{};$('prT').textContent=P.titulo||'';const pasos=P.pasos||[];
 $('prL').innerHTML=pasos.map((s,i)=>`<li><label><input type="checkbox" id="pr${i}"><span>${esc(s)}</span></label></li>`).join('');
 const prog=()=>{const n=$('prL').querySelectorAll('input:checked').length;$('prog').textContent=n===pasos.length&&n?'Lista completa':`${n} de ${pasos.length} hechos`};
@@ -403,6 +418,7 @@ $('qO').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i==
 if(i!==Q.correcta)b.classList.add('mal');
 $('qE').innerHTML=(i===Q.correcta?'<b>Correcto.</b> ':'<b>No exactamente.</b> ')+esc(Q.explicacion||'')+(Q.url?` <a href="${esc(Q.url)}">Ver fuente</a>`:'');$('qE').hidden=false})}
 
+const ue=D.url_edicion||D.web;if(ue)$('webl').innerHTML=` Versión interactiva: <a class="lnk" href="${esc(ue)}"><u>${esc(ue.replace(/^https?:\/\//,''))}</u></a>`;
 let acts='';
 if(D.pdf)acts+=`<a href="${esc(D.pdf)}">Descargar PDF oficio</a>`;
 if(D.web)acts+=`<a class="alt" href="${esc(D.web)}">Visitar ijac</a>`;
