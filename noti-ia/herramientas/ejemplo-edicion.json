@@ -6,7 +6,7 @@
  "hasta": "2026-12-09",
  "publicado": "2026-12-09",
  "autora": "Iliana Johana Argel Cuadrado",
- "editorial": "Entre octubre y diciembre llegaron al Congreso nuevos proyectos de IA, entre ellos uno que exigiría control humano en las decisiones administrativas apoyadas en esta tecnología. En los despachos el mensaje fue claro: quien firma responde, y los escritos ya pueden traer instrucciones ocultas para engañar a la IA.",
+ "editorial": "Noti-IA nace de una convicción sencilla: la inteligencia artificial ya llegó a los despachos y a los escritos, y conviene recibirla informados, con criterio y sin miedo. Cada mes reuniré en una sola hoja lo que de verdad importa a quienes proyectamos, revisamos o firmamos decisiones y a quienes litigan: providencias, normas, proyectos de ley y alertas, en lenguaje claro y con la fuente a la mano. Como el sombrero vueltiao, que se teje vuelta a vuelta, este boletín quiere entrelazar tecnología y justicia sin soltar nunca el control humano.",
  "items": [
   {
    "fecha": "2026-12-02",
@@ -101,7 +101,7 @@
  ],
  "alerta": {
   "titulo": "Texto oculto para engañar a la IA",
-  "texto": "Un juzgado de Zona Bananera descubrió, gracias a la alerta de Copilot, que la contestación de una tutela traía en letra blanca la orden de absolver a la entidad. El juzgado no sancionó: dejó constancia y pidió a la empresa averiguar quién la insertó.",
+  "texto": "La contestación de una tutela traía en letra blanca la orden de absolver a la entidad. La detectó Copilot y el juzgado de Zona Bananera pidió a la empresa averiguar quién la insertó.",
   "url": "https://codigoabierto.co/observatorio/p-t187"
  },
  "practica": {
@@ -113,5 +113,7 @@
   ]
  },
  "web": "https://iargel-dotcom.github.io/",
- "pdf": "Noti-IA-2026-12.pdf"
+ "pdf": "Noti-IA-2026-12.pdf",
+ "etiqueta": "Presentación",
+ "firma": "ijac."
 }
