@@ -6,7 +6,7 @@
  "hasta": "2026-12-09",
  "publicado": "2026-12-09",
  "autora": "Iliana Johana Argel Cuadrado",
- "editorial": "La inteligencia artificial ya llegó a los despachos y a los escritos que entran en ellos, y nadie debería enterarse tarde de lo que cambia. Por eso nace Noti-IA: cada mes, en una sola hoja y en lenguaje claro, reuniré las decisiones, normas y proyectos que importan a quienes proyectan, revisan y firman providencias, y a quienes litigan ante ellos. Lo escribo desde Córdoba, con la idea que guía a ijac: una justicia que se entienda, con tecnología bajo control humano.",
+ "editorial": "Providencia es la decisión que firmamos, la previsión que nos anticipa y el cuidado que nos guía. ProvidencIA reúne las tres: cada mes, en una sola hoja y en lenguaje claro, les contaré qué cambió en inteligencia artificial y derecho para quienes proyectan, revisan y firman providencias, y para quienes litigan ante ellos. Lo escribo desde Córdoba, con una convicción: la IA ayuda, pero la providencia es humana.",
  "items": [
   {
    "fecha": "2026-12-02",
@@ -113,8 +113,8 @@
   ]
  },
  "web": "https://iargel-dotcom.github.io/",
- "pdf": "Noti-IA-2026-12.pdf",
- "etiqueta": "Por qué Noti-IA",
+ "pdf": "ProvidencIA-2026-12.pdf",
+ "etiqueta": "Por qué ProvidencIA",
  "firma": "Iliana Johana",
  "pregunta": {
   "texto": "¿Qué hizo el juzgado de Zona Bananera al descubrir la instrucción oculta para la IA en la contestación de la tutela?",

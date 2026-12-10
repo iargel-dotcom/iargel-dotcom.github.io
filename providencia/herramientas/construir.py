@@ -1,5 +1,5 @@
-"""Construye una edición de Noti-IA.
-Uso: python3 construir.py edicion.json SALIDA_DIR [--base-url https://iargel-dotcom.github.io/noti-ia/AAAA-MM/]
+"""Construye una edición de ProvidencIA.
+Uso: python3 construir.py edicion.json SALIDA_DIR [--base-url https://iargel-dotcom.github.io/providencia/AAAA-MM/]
 Requiere: npm i qrcode-generator@1.4.4 @fontsource/gloock @fontsource/figtree en NODE_DIR (variable de entorno, por defecto ./node_modules)
 Produce en SALIDA_DIR: artifact.html (para publicar como artifact), index.html (para GitHub Pages) y _render.html (solo para generar PDF e imagen; no se publica).
 """
@@ -15,9 +15,9 @@ if base: d['url_edicion']=base
 js=json.dumps(d,ensure_ascii=False).replace('</','<\\/')
 lib=open(os.path.join(nd,'qrcode-generator','qrcode.js')).read()
 body=t.replace('__DATA__',js).replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>','<script>'+lib+'</script>')
-tit=f"Noti-IA N.º {d['numero']} · {d['periodo']}"
+tit=f"ProvidencIA N.º {d['numero']} · {d['periodo']}"
 desc=f"Boletín mensual de IA y derecho en Colombia, por {d['autora']}."
-body=body.replace('<meta property="og:title" content="Noti-IA">',f'<meta property="og:title" content="{html.escape(tit)}">')
+body=body.replace('<meta property="og:title" content="ProvidencIA">',f'<meta property="og:title" content="{html.escape(tit)}">')
 body=body.replace('<meta property="og:description" content="Boletín mensual de inteligencia artificial y derecho en Colombia.">',f'<meta property="og:description" content="{html.escape(desc)}">')
 if base:
     body=body.replace('<meta property="og:title"',f'<meta property="og:url" content="{base}">\n<meta property="og:image" content="{base}og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:type" content="article">\n<meta property="og:title"',1)
