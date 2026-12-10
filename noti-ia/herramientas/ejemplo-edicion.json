@@ -1,0 +1,97 @@
+{
+ "numero": "0",
+ "muestra": true,
+ "periodo": "Noviembre y diciembre de 2026",
+ "desde": "2026-11-01",
+ "hasta": "2026-12-09",
+ "publicado": "2026-12-09",
+ "autora": "Iliana Johana Argel Cuadrado",
+ "editorial": "Dos ideas marcaron el cierre de 2026: quien firma un escrito responde por lo que dice, aunque lo haya redactado con ayuda de una IA, y los documentos que llegan al expediente ya pueden traer trampas dirigidas a esas herramientas. El Congreso sigue sin ley integral, pero abrió espacios técnicos para discutirla.",
+ "items": [
+  {
+   "fecha": "2026-12-02",
+   "tipo": "Jurisprudencia",
+   "publico": "Ambos",
+   "titulo": "Zona Bananera: instrucción oculta para la IA en contestación de Protección",
+   "resumen": "Al revisar con Copilot la contestación de Protección S.A., el Juzgado Primero Promiscuo Municipal de Zona Bananera (rad. 47-980-40-89-001-2026-00556-00) halló repetida en letra blanca, entre las páginas 3 y 12, una orden para que la IA absolviera a la AFP (rastro de IA, sin citas inexistentes). Dejó constancia de que no influyó en el fallo y ordenó informar al representante legal para que averigüe quién la insertó y rinda informe.",
+   "fuente": "Código Abierto, registro COLOMB-IA (ficha t187); datos cotejados con la sentencia del 2 de diciembre de 2026",
+   "url": "https://codigoabierto.co/observatorio/p-t187",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-30",
+   "tipo": "Rama Judicial",
+   "publico": "Rama",
+   "titulo": "Judicatura reúne a las altas cortes en Barranquilla sobre justicia digital",
+   "resumen": "En el Encuentro Nacional de Transformación Digital 2026, organizado por el Consejo Superior de la Judicatura, su presidenta sostuvo que la IA puede apoyar al juez pero no asumir su responsabilidad. También se informó que la radicación digital de demandas y acciones constitucionales ya opera en 9 de los 34 distritos judiciales.",
+   "fuente": "Diario La Libertad",
+   "url": "https://diariolalibertad.com/2026/11/30/gobernador-eduardo-verano-respalda-avances-tecnologicos-de-la-rama-judicial/",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-26",
+   "tipo": "Rama Judicial",
+   "publico": "Ambos",
+   "titulo": "Presidente propone revisar el Código Disciplinario del Abogado por retos de IA",
+   "resumen": "En el encuentro de la jurisdicción disciplinaria en Cali, el presidente anunció que impulsará con los magistrados una reforma integral de la Ley 1123 de 2007, que incluiría los desafíos de la IA para la profesión. También advirtió que quien firma un escrito responde por su contenido y no puede culpar a una herramienta por citas inexistentes.",
+   "fuente": "La FM",
+   "url": "https://www.lafm.com.co/actualidad/revisar-codigo-disciplinario-de-abogado-de-la-espriella-418411",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-17",
+   "tipo": "Normativa",
+   "publico": "Ambos",
+   "titulo": "SIC adopta estándares iberoamericanos sobre datos personales e IA",
+   "resumen": "La SIC anunció que acoge los estándares de la Red Iberoamericana de Protección de Datos: estar en internet no basta para usar datos en el entrenamiento de IA, y las personas pueden pedir revisión humana real de decisiones automatizadas. El anuncio no se acompañó de un acto administrativo numerado.",
+   "fuente": "Infobae",
+   "url": "https://www.infobae.com/colombia/2026/11/17/empresas-en-colombia-tendran-nuevas-restricciones-para-entrenar-inteligencia-artificial-con-informacion-de-internet-esto-exige-la-sic/",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-13",
+   "tipo": "Rama Judicial",
+   "publico": "Ambos",
+   "titulo": "Corte Suprema debate el impacto de la IA en el trabajo",
+   "resumen": "La Sala de Casación Laboral reunió en Bogotá a la jurisdicción laboral en su XIX Encuentro Nacional. Uno de los ejes fue cómo la automatización y los algoritmos pueden afectar las garantías de los trabajadores.",
+   "fuente": "El Tiempo (prensa)",
+   "url": "https://www.eltiempo.com/justicia/cortes/corte-suprema-analizara-los-retos-del-empleo-la-salud-mental-y-la-inteligencia-artificial-en-encuentro-nacional-de-la-jurisdiccion-ordinaria-laboral-3600911",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-13",
+   "tipo": "Proyecto de ley",
+   "publico": "Ambos",
+   "titulo": "Cámara instala comisión accidental sobre inteligencia artificial",
+   "resumen": "La Cámara de Representantes puso en marcha una comisión accidental, coordinada por los representantes Alejandro Toro y Felipe Hernández, para debatir la regulación de la IA con Gobierno, gremios, academia y sociedad civil. Seguirá con mesas técnicas mientras el PL 025 de 2026 Cámara, que ya tiene ponencia, espera su primer debate.",
+   "fuente": "Impacto TIC (medio especializado)",
+   "url": "https://impactotic.co/gobierno/comision-accidental-de-inteligencia-artificial-camara-colombia/",
+   "secundaria": true
+  },
+  {
+   "fecha": "2026-11-04",
+   "tipo": "Proyecto de ley",
+   "publico": "Ambos",
+   "titulo": "Piden mesa técnica para el proyecto de IA en el sector defensa",
+   "resumen": "Con la Proposición 22 de 2026, el representante Jonathan Eduardo Pineda López solicitó una mesa técnica sobre el PL 364 de 2026 Cámara. Ese proyecto regula la IA en defensa y seguridad, y prohíbe los sistemas de armas autónomas.",
+   "fuente": "Cámara de Representantes",
+   "url": "https://www.camara.gov.co/proposicion-solicitud-realizacion-mesa-tecnica",
+   "secundaria": false
+  }
+ ],
+ "alerta": {
+  "titulo": "Texto oculto para engañar a la IA",
+  "texto": "Un juzgado de Zona Bananera descubrió, gracias a la alerta de Copilot, que la contestación de una tutela traía en letra blanca la orden de absolver a la entidad. El juzgado no sancionó: dejó constancia y pidió a la empresa averiguar quién la insertó.",
+  "url": "https://codigoabierto.co/observatorio/p-t187"
+ },
+ "practica": {
+  "titulo": "Antes de pasar un escrito por la IA",
+  "pasos": [
+   "Seleccione todo el texto y cámbielo a color negro, o péguelo como texto sin formato: así aparece lo que estaba oculto.",
+   "Verifique cada sentencia citada en la relatoría oficial antes de transcribirla.",
+   "Si usó IA para redactar, déjelo dicho en la providencia, como lo hizo el juzgado de Zona Bananera."
+  ]
+ },
+ "web": "https://iargel-dotcom.github.io/",
+ "pdf": "Noti-IA-muestra.pdf"
+}
