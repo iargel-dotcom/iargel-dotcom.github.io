@@ -6,7 +6,7 @@
  "hasta": "2026-12-09",
  "publicado": "2026-12-09",
  "autora": "Iliana Johana Argel Cuadrado",
- "editorial": "Providencia es la decisión que firmamos, la previsión que nos anticipa y el cuidado que nos guía. ProvidencIA reúne las tres: cada mes, en una sola hoja y en lenguaje claro, les contaré qué cambió en inteligencia artificial y derecho para quienes proyectan, revisan y firman providencias, y para quienes litigan ante ellos. Lo escribo desde Córdoba, con una convicción: la IA ayuda, pero la providencia es humana.",
+ "editorial": "ProvidencIA nace de una convicción sencilla: la inteligencia artificial ya llegó a los despachos y a los escritos, y conviene recibirla informados, con criterio y sin miedo. Cada mes reuniré en una sola hoja lo que de verdad importa a quienes proyectamos, revisamos o firmamos decisiones y a quienes litigan: providencias, normas, proyectos de ley y alertas, en lenguaje claro y con la fuente a la mano. Como el sombrero vueltiao, que se teje vuelta a vuelta, este boletín quiere entrelazar tecnología y justicia sin soltar nunca el control humano.",
  "items": [
   {
    "fecha": "2026-12-02",
@@ -114,7 +114,7 @@
  },
  "web": "https://iargel-dotcom.github.io/",
  "pdf": "ProvidencIA-2026-12.pdf",
- "etiqueta": "Por qué ProvidencIA",
+ "etiqueta": "Presentación",
  "firma": "Iliana Johana",
  "pregunta": {
   "texto": "¿Qué hizo el juzgado de Zona Bananera al descubrir la instrucción oculta para la IA en la contestación de la tutela?",
@@ -126,5 +126,6 @@
   "correcta": 1,
   "explicacion": "El juzgado dejó dicho que la instrucción no influyó en su decisión y ordenó informar al representante legal de la AFP para que establezca quién la incorporó y rinda un informe.",
   "url": "https://codigoabierto.co/observatorio/p-t187"
- }
+ },
+ "nota": "ProvidencIA: providencia es la decisión que firmamos, la previsión que nos anticipa y el cuidado que nos guía; la IA ayuda, pero no reemplaza a quien decide."
 }
