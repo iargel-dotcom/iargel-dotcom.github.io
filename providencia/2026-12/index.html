@@ -21,7 +21,7 @@
    TYPE Gloock (cabezote, titulares) + Figtree (texto)
    LAYOUT cabezote a todo el ancho; presentación con cifras al lado; explorador (filtros, tiempo); portada + fichas a dos columnas alineadas; pregunta; alerta y práctica. Teléfono: una columna */
 :root{color-scheme:light dark;
---desk:light-dark(#dfe7e6,#0d1418);--sheet:light-dark(#ffffff,#161e25);--ink:light-dark(#1b2430,#e9e7df);--muted:light-dark(#4f5966,#a6afba);
+--desk:light-dark(#f7f6f1,#12171d);--sheet:light-dark(#ffffff,#161e25);--ink:light-dark(#1b2430,#e9e7df);--muted:light-dark(#4f5966,#a6afba);
 --line:light-dark(#e2dfd6,#2d3741);--river:light-dark(#1f4e5a,#8cc3cc);--river-soft:light-dark(#e8f0f0,#1c2f35);--straw:light-dark(#9a6c18,#d9ab55);--straw-soft:light-dark(#f7eedb,#2e2717);
 --band:light-dark(#1f4e5a,#0f2329);--on-band:#f7f6f1;--gold:#e2b45e;
 --t-jur:light-dark(#1f4e5a,#8cc3cc);--t-nor:light-dark(#9a6c18,#d9ab55);--t-pro:light-dark(#9a3b2e,#e9a294);--t-ram:light-dark(#2f6b45,#8fcf9f)}
@@ -33,6 +33,11 @@
 *{box-sizing:border-box;min-width:0}
 body{background:var(--desk);color:var(--ink);font:17px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip;margin:0}
 a{color:var(--river)}
+/* fondo del sitio IJAC: crema con sombreros vueltiaos */
+.pintas{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--pintas-img);background-size:480px 480px;background-repeat:repeat;opacity:.07}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pintas{opacity:.09}}
+:root[data-theme="dark"] .pintas{opacity:.09}
+.cifp{display:none}
 h1,h2,h3,h4{font-family:"Gloock",Georgia,serif;font-weight:400;margin:0;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
@@ -177,59 +182,86 @@ body{font-size:16px}
 @media (prefers-reduced-motion:reduce){.dot{transition:none}}
 @page{size:8.5in 13in;margin:0}
 @media print{
-:root{color-scheme:light}
-body{background:#fff;font-size:11px}
+:root{color-scheme:light;--sheet:#f7f6f1}
+body{background:#f7f6f1;font-size:11px}
+.pintas{display:none}
 .desk{padding:0}
-.sheet{max-width:none;width:8.5in;height:13in;box-shadow:none;border-radius:0}
-.px{padding-inline:.42in}
+.sheet{max-width:none;width:8.5in;height:13in;box-shadow:none;border-radius:0;background:#f7f6f1;display:flex;flex-direction:column}
+.sheet::after{content:"";position:absolute;inset:0;background-image:var(--pintas-img);background-size:360px 360px;opacity:.06;pointer-events:none;z-index:0}
+.sheet>*{position:relative;z-index:1}
+.sheet>*{flex-shrink:0}
+.sheet>.px{flex:1 0 auto;display:flex;flex-direction:column}
+.px{padding-inline:.45in}
 .acts,.seg,.chips,.sel,.quiz,.prog,.more,.ehead p,.cifras,.vacio,.muestra{display:none!important}
-.mast{padding-block:10px 8px}
-.mast::before{background-size:240px 240px}
+.mast{padding-block:7px 6px}
+.mast::before{background-size:260px 260px;opacity:.16}
 .brand{font-size:10px}.brand b{font-size:14px}
-.mast h1{font-size:50px;margin:2px 0 1px}
-.lema{font-size:13px;margin-bottom:4px}
+.mast h1{font-size:50px;margin:0 0 1px}
+.lema{font-size:14px;margin-bottom:4px}
 .scr{display:none}.prt{display:inline}
-.fig{height:44px!important}
 .acc a{display:none}
 .src{font-size:8.3px}
-.mrow{font-size:10.5px;padding-top:5px}
-.lead{grid-template-columns:minmax(0,1fr);padding-block:9px 0;gap:0}
-.lbl{font-size:9.5px;margin-bottom:2px}
-.quote{font-size:15px;margin-bottom:3px}
-.cuerpo{font-size:10.5px;line-height:1.38}
-.firma{font-size:13px;margin-top:0;display:inline;margin-left:6px}
-.explora{margin-top:8px;padding-top:6px;gap:4px;border-top-width:1px}
-.ehead h2{font-size:13px}
-.fig{height:46px}
+.mrow{font-size:10.5px;padding-top:4px}
+.lead{grid-template-columns:minmax(0,1fr);padding-block:8px 0;gap:0}
+.lbl{font-size:9.5px;margin-bottom:3px;letter-spacing:.08em;text-transform:uppercase}
+.quote{font-size:16px;line-height:1.2;margin-bottom:3px}
+.cuerpo{font-size:10.4px;line-height:1.36}
+.firma{font-size:14px;margin-top:0;display:block;text-align:right;line-height:1.1}
+.firma::before{content:"— "}
+.explora{margin-top:7px;padding-top:4px;gap:0 14px;border-top-width:1px;grid-template-columns:92px minmax(0,1fr);align-items:end}
+.ehead{padding-bottom:12px}
+.ehead h2{font-size:10.5px;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;font-family:"Figtree",sans-serif;font-weight:700;color:var(--straw)}
 .fig .axis{bottom:14px;height:1px}
 .tick{font-size:8.5px}
 .tick::before{top:-5px;height:4px}
-.dot{width:13px;height:13px;margin-left:-6.5px;border-width:2px;box-shadow:none}
-.stem{bottom:15px}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:13px;row-gap:7px;margin-top:6px}
-.card,.card.wide{grid-column:auto;grid-row:span 4;padding:4px 0 0;background:none;row-gap:2px;outline:none}
-.card.off{display:grid}
-.meta{font-size:8.5px}
-.card h3,.card.wide h3{font-size:13.5px}
-.res,.card.wide .res{display:block;font-size:10.2px;line-height:1.33;-webkit-line-clamp:unset}
+.dot{width:13px;height:13px;margin-left:-6.5px;border-width:2px;border-color:#f7f6f1;box-shadow:none}
+.stem{bottom:15px;z-index:0}
+.dot{z-index:1}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;column-gap:15px;row-gap:6px;margin-top:6px;align-items:stretch}
+.card,.card.wide{grid-column:auto;grid-row:auto;display:flex;flex-direction:column;gap:2px;padding:5px 0 0;background:none;outline:none;border-top-width:2.5px;border-radius:0}
+.card.off{display:flex}
+.meta{font-size:8.5px;letter-spacing:.02em}
+.card h3,.card.wide h3{font-size:13.4px;line-height:1.12;text-wrap:pretty;margin-bottom:1px}
+.res,.card.wide .res{display:block;font-size:10px;line-height:1.3;-webkit-line-clamp:unset;text-wrap:pretty}
+.card .cfoot{margin-top:auto;padding-top:4px}
 .cfoot{font-size:8.3px;gap:2px 6px}
+.card.feat{grid-column:span 2;border-top-width:5px;padding:7px 0 0}
+.card.feat .meta{font-size:9.5px}
+.card.feat h3{font-size:23px;line-height:1.06;letter-spacing:-.015em;margin:2px 0 4px;text-wrap:balance}
+.card.feat .res{font-size:11px;line-height:1.38}
+.card.pl2{grid-column:span 2}
+.card.pl3{grid-column:1/-1}
+.card.pl3 .res{columns:2;column-gap:18px}
+.cifp{display:grid;align-content:start;gap:7px;border-top:5px solid var(--ink);padding:7px 0 0}
+.cifp .big{display:flex;align-items:baseline;gap:8px}
+.cifp .big b{font-family:"Gloock",serif;font-weight:400;font-size:52px;line-height:.9;color:var(--river)}
+.cifp .big span{font-size:10px;line-height:1.25;color:var(--muted)}
+.cifp .barra{height:9px}
+.cifp .leyenda{font-size:9.6px;gap:3px}
+.cifp .leyenda div{grid-template-columns:9px minmax(0,1fr) auto;gap:6px}
+.cifp .leyenda i{width:9px;height:9px}
+.cifp small{font-size:8.6px;color:var(--muted);line-height:1.3}
 .tag{display:none}
-.sec2{margin-top:8px;gap:10px}
-.box{padding:7px 10px;gap:2px;border-radius:6px}
-.k{font-size:9px}
-.box h3{font-size:13px}
-.box p,.box li{font-size:10.2px}
+.sec2{margin-top:9px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.box{padding:7px 12px;gap:2px;border-radius:6px}
+.k{font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.box h3{font-size:14px}
+.box p,.box li{font-size:10px;line-height:1.35}
 .box ol{gap:2px;list-style:decimal;padding-left:14px}
 .box input{display:none}
 .box input:checked+span{color:inherit;text-decoration:none}
-.foot{margin-top:6px;padding-block:5px 0;font-size:8.5px;gap:10px}
+.foot{margin-top:auto;padding-block:5px 6px;font-size:8.5px;gap:10px}
 .foot .who{font-size:10.5px}.foot .who b{font-size:13px}
+.foot{line-height:1.3}
 .foot p+p{margin-top:2px}
-.qr{width:62px;height:62px}
-.qrbox small{font-size:7.5px;max-width:80px}
+.qr{width:50px;height:50px;padding:2px}
+.qrbox{grid-template-columns:auto 62px;align-items:center;text-align:right;gap:8px}
+.qrbox .qr{grid-column:2;grid-row:1}
+.qrbox small{font-size:7.5px;max-width:70px;grid-column:1;grid-row:1}
 }
 </style>
 
+<div class="pintas" aria-hidden="true"></div>
 </head><body>
 <div class="desk">
 <article class="sheet" id="sheet">
@@ -2615,8 +2647,11 @@ $('chips').innerHTML=`<button aria-pressed="true" data-t=""><span>Todas</span><b
 const desc=items.slice().reverse();
 const feat=desc.find(i=>i.tipo==='Jurisprudencia')||desc[0];
 const order=[feat,...desc.filter(i=>i!==feat)];
+const prem=(order.length+2)%3;const longest=order.length>1?order.reduce((m,it,j)=>j>0&&it.resumen.length>order[m].resumen.length?j:m,1):-1;/* impreso: portada ocupa 2 columnas y las cifras 1; la última ficha completa la fila */
+const cifp=`<aside class="cifp" aria-hidden="true"><div class="big"><b>${items.length}</b><span>novedades<br>verificadas</span></div><div class="barra">${$('barra').innerHTML}</div><div class="leyenda">${$('leyenda').innerHTML}</div><small>${esc($('oficiales').textContent)}</small></aside>`;
 $('cards').innerHTML=order.map((it,j)=>{const wide=j===0||(j===order.length-1&&(order.length-1)%2===1);
-return `<article class="card${wide?' wide':''}" id="n${it.k}" style="--c:${col(it.tipo)}">
+const last=j===longest?(prem===1?' pl3':prem===2?' pl2':''):'';
+return (j===1?cifp:'')+`<article class="card${wide?' wide':''}${j===0?' feat':''}${last}" id="n${it.k}" style="--c:${col(it.tipo)}">
 <p class="meta"><b>${esc(it.tipo)}</b> · ${esc(fd(it.fecha))}${j===0?' · Noticia principal':''}</p>
 <h3>${esc(it.titulo)}</h3>
 <p class="res">${esc(it.resumen)}</p>
@@ -2627,7 +2662,7 @@ const t0=pd(D.desde),t1=pd(D.hasta),span=Math.max(1,(t1-t0)/864e5);
 const frac=s=>Math.min(1,Math.max(0,(pd(s)-t0)/864e5/span));
 const fig=$('fig');
 const draw=()=>{const W=fig.clientWidth;if(!W)return;const pr=matchMedia('print').matches;
-const step=pr?15:30,base=pr?17:30,gapPx=pr?15:28;
+const step=pr?16:30,base=pr?17:30,gapPx=pr?18:28;
 fig.querySelectorAll('.dot,.stem,.tick').forEach(e=>e.remove());
 let h='';const ticks=[];for(let d=new Date(t0);d<=t1;d.setDate(d.getDate()+1)){if(d.getDate()===1||(d.getDate()===15&&W>420))ticks.push(new Date(d))}
 h+=ticks.map(d=>`<span class="tick" style="left:${(d-t0)/864e5/span*W}px">${d.getDate()} ${MES[d.getMonth()]}</span>`).join('');
@@ -2635,7 +2670,7 @@ const lanes=[];
 items.forEach(it=>{const x=frac(it.fecha)*W;let l=0;while(lanes[l]!==undefined&&x-lanes[l]<gapPx)l++;lanes[l]=x;
 const b=base+l*step;h+=`<span class="stem" style="left:${x}px;height:${b-(pr?15:26)}px"></span><button class="dot" data-k="${it.k}" style="left:${x}px;bottom:${b}px;background:${col(it.tipo)}" aria-label="${esc(fd(it.fecha)+': '+it.titulo)}"></button>`});
 fig.insertAdjacentHTML('beforeend',h);
-const need=base+(lanes.length-1)*step+(pr?16:34);if(!pr)fig.style.height=Math.max(110,need)+'px';apply()};
+const need=base+(lanes.length-1)*step+(pr?16:34);fig.style.height=(pr?need:Math.max(110,need))+'px';apply()};
 const ro=new ResizeObserver(draw);ro.observe(fig);
 
 const hide=it=>(!!filt&&it.tipo!==filt)||(!!perf&&it.publico!=='Ambos'&&it.publico!==perf);
